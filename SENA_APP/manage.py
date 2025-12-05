@@ -7,6 +7,13 @@ import sys
 def main():
     """Run administrative tasks."""
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'SENA_APP.settings')
+    
+    # Aplicar parche para Python 3.14 + Django 5.1
+    try:
+        import patch_django
+    except Exception:
+        pass
+    
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:

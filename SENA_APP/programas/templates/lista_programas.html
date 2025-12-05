@@ -1,0 +1,51 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}Programas de Formación - SENA{% endblock %}
+
+{% block extra_css %}
+<style>
+    <a href="{% static 'css/programas.css' %}" rel="stylesheet">
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    
+    <div class="page-header-programs">
+        <h1 class="mb-2">
+            <i class="bi bi-book"></i>
+            Programas de Formación SENA
+        </h1>
+        <p class="mb-0">Explora nuestra oferta educativa y encuentra el programa ideal para tu futuro profesional</p>
+    </div>
+
+    <section id="programas-lista">
+        {% if programas %}
+            <div class="row g-4">
+                {% for programa in programas %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 program-card">
+                            <div class="card-body">
+                                <span class="program-code">{{ programa.codigo|default:"SIN-CÓDIGO" }}</span>
+                                <h5 class="program-title">{{ programa.nombre }}</h5>
+                                
+                                </div>
+                            <div class="card-footer bg-transparent border-top-0">
+                                <a href="{% url 'programas:detalle' programa.id %}" class="btn btn-sm btn-sena-primary w-100">
+                                    <i class="bi bi-eye"></i> Ver Detalles
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            {% endif %}
+        
+    </section>
+        <div class="mt-4">
+        <a href="{% url 'home' %}" class="btn btn-primary">Volver</a>
+    </div>
+    </div>
+{% endblock %}

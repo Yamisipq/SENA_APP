@@ -1,0 +1,50 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}
+Detalles: {{ instructor.nombre|default:"Instructor" }}
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-success text-white">
+            <h1 class="mb-0">{{ instructor.nombre }}</h1> 
+            <p class="lead mb-0">{{ instructor.especialidad }}</p>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="text-secondary mb-3">Información Personal</h5>
+                    <p><strong>Tipo/No. Documento:</strong> {{ instructor.get_tipo_doc_display }} / {{ instructor.documento }}</p> 
+                    <p><strong>Fecha de Nacimiento:</strong> {{ instructor.fecha_nacimiento|date:"Y-m-d" }}</p>
+                    <p><strong>Ciudad de Residencia:</strong> {{ instructor.ciudad }}</p>
+                    <p><strong>Teléfono:</strong> {{ instructor.telefono|default:"N/A" }}</p>
+                    <p><strong>Correo Electrónico:</strong> {{ instructor.correo|default:"N/A" }}</p>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-secondary mb-3">Información Laboral</h5>
+                    <p><strong>Nivel de Formación:</strong> {{ instructor.get_nivel_formacion_display }}</p> 
+                    <p><strong>Experiencia (Años):</strong> {{ instructor.experiencia }}</p>
+                    <p><strong>Fecha de Vinculación:</strong> {{ instructor.fecha_vinculacion|date:"Y-m-d" }}</p>
+                    <p><strong>Programa Asignado:</strong> {{ instructor.programa|default:"Sin asignar" }}</p>
+                    
+                    <p><strong>Estado:</strong> 
+                        {% if instructor.activo %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-danger">Inactivo</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-muted d-flex justify-content-between">
+            <small>Registro creado: {{ instructor.fecha_registro|date:"Y-m-d H:i" }}</small>
+            <a href="{% url 'instructores:listar_ins' %}" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Volver al Listado
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

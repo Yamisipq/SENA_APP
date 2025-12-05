@@ -8,6 +8,33 @@
 
 <div class="container mt-4">
 
+    <div class="mt-5">
+        <h4 class="fw-bold"><i class="bi bi-info-circle"></i> Panel de Gestión</h4>
+        <p class="text-muted">Accesos rápidos a las principales funciones del sistema.</p>
+
+        <!-- Botón para Aprendices (Asumiendo que 'aprendices:listar_aprendices' es la URL correcta) -->
+        <a href="{% url 'aprendiz' %}" class="btn btn-primary me-2">
+            <i class="bi bi-people"></i> Listar Aprendices
+        </a>
+
+        <!-- Botón para Instructores (Usando un botón normal, no stretched-link) -->
+        <a href="{% url 'instructores:listar_ins' %}" class="btn btn-success me-2">
+            <i class="bi bi-person-badge"></i> Listar Instructores
+        </a>
+
+        <!-- Botón para Programas -->
+        <a href="{% url 'programas:listar' %}" class="btn btn-warning">
+            <i class="bi bi-book"></i> Listar Programas
+        </a>
+
+        <!-- Botón para Cursos -->
+        <a href="{% url 'cursos:listar' %}" class="btn btn-info ms-2">
+            <i class="bi bi-journal-text"></i> Listar Cursos
+        </a>
+
+        
+    </div>
+
     <!-- Título -->
     <h1 class="fw-bold mb-4"> Dashboard SENA</h1>
 
@@ -24,10 +51,11 @@
                         </div>
                         <div>
                             <h6 class="text-muted mb-1">Total Aprendices</h6>
-                            <h3 class="fw-bold">{{ total_aprendices }}</h3>
+                            <h3 class="fw-bold">{{ aprendices|length }}</h3>
                         </div>
                     </div>
                     <hr>
+                    <!-- ENLACE CORREGIDO: Usando 'aprendiz' como URL si es el nombre que funciona -->
                     <a href="{% url 'aprendiz' %}" class="stretched-link small text-decoration-none">
                         Ver aprendices <i class="bi bi-arrow-right"></i>
                     </a>
@@ -35,7 +63,7 @@
             </div>
         </div>
 
-        <!-- Total Instructores (próximamente) -->
+        <!-- Total Instructores -->
         <div class="col-md-6 col-lg-3">
             <div class="card shadow-sm border-0 dashboard-card">
                 <div class="card-body">
@@ -45,12 +73,13 @@
                         </div>
                         <div>
                             <h6 class="text-muted mb-1">Total Instructores</h6>
-                            <h3 class="fw-bold">{{ total_instructores|default:"0" }}</h3>
+                            <h3 class="fw-bold">{{ instructores|length }}</h3>
                         </div>
                     </div>
                     <hr>
-                    <a href="#" class="stretched-link small text-decoration-none disabled">
-                        Próximamente <i class="bi bi-hourglass-split"></i>
+                    <!-- ENLACE CORREGIDO: Usando 'listar_instructores' si ese es el nombre de la URL de listado -->
+                    <a href="{% url 'instructores:listar_ins' %}" class="stretched-link small text-decoration-none">
+                        Ver instructores <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
             </div>
@@ -66,55 +95,37 @@
                         </div>
                         <div>
                             <h6 class="text-muted mb-1">Programas</h6>
-                            <h3 class="fw-bold">{{ total_programas|default:"0" }}</h3>
+                            <h3 class="fw-bold">{{ programas|length }}</h3>
                         </div>
                     </div>
                     <hr>
-                    <a href="#" class="stretched-link small text-decoration-none disabled">
-                        Próximamente <i class="bi bi-hourglass-split"></i>
+                    <a href="{% url 'programas:listar' %}" class="stretched-link small text-decoration-none">
+                        Ver programas <i class="bi bi-book"></i>
                     </a>
                 </div>
             </div>
         </div>
 
-        <!-- Asistencia -->
+        <!-- Cursos -->
         <div class="col-md-6 col-lg-3">
             <div class="card shadow-sm border-0 dashboard-card">
                 <div class="card-body">
                     <div class="d-flex align-items-center">
-                        <div class="icon-box bg-danger text-white me-3">
-                            <i class="bi bi-calendar-check fs-3"></i>
+                        <div class="icon-box bg-info text-white me-3">
+                            <i class="bi bi-journal-text fs-3"></i>
                         </div>
                         <div>
-                            <h6 class="text-muted mb-1">Asistencia</h6>
-                            <h3 class="fw-bold">0%</h3>
+                            <h6 class="text-muted mb-1">Cursos</h6>
+                            <h3 class="fw-bold">{{ cursos|length }}</h3>
                         </div>
                     </div>
                     <hr>
-                    <a href="#" class="stretched-link small text-decoration-none disabled">
-                        Próximamente <i class="bi bi-hourglass-split"></i>
+                    <a href="{% url 'cursos:listar' %}" class="stretched-link small text-decoration-none">
+                        Ver cursos <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
             </div>
         </div>
-
     </div>
-
-    <!-- Sección inferior -->
-    <div class="mt-5">
-        <h4 class="fw-bold"><i class="bi bi-info-circle"></i> Panel de Gestión</h4>
-        <p class="text-muted">Accesos rápidos a las principales funciones del sistema.</p>
-
-        <a href="{% url 'aprendiz' %}" class="btn btn-primary me-2">
-            <i class="bi bi-people"></i> Ver Aprendices
-        </a>
-
-        <a href="#" class="btn btn-outline-secondary disabled">
-            <i class="bi bi-person-badge"></i> Instructores (Pronto)
-        </a>
-
-    </div>
-
-</div>
 
 {% endblock %}

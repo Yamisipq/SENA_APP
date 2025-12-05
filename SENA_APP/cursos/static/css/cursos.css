@@ -1,0 +1,14 @@
+/* Estilos para Cursos - coherentes con programas.css */
+#programas-lista .program-code { background: rgba(99,102,241,0.06); color: #374151; padding: 4px 8px; border-radius:6px; }
+#programas-lista .program-title { font-weight:700; color:#0f172a; }
+#programas-lista .program-desc { color:#6b7280; }
+.program-card { border-radius:8px; box-shadow:0 6px 18px rgba(16,24,40,0.06); transition: transform .14s ease; }
+.program-card:hover { transform: translateY(-6px); box-shadow:0 14px 30px rgba(16,24,40,0.08); }
+.card-footer .btn { margin-right: 6px; }
+
+/* Dashboard specific */
+.dashboard-card .icon-box { width:56px; height:56px; display:flex; align-items:center; justify-content:center; border-radius:8px; }
+.icon-box.bg-cursos { background:#06b6d4; }
+
+/* Footer link style */
+.footer-link.cursos-link { display:block; }

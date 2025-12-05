@@ -1,0 +1,50 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}Detalles del Curso: {{ curso.nombre }}{% endblock %}
+
+{% block content %}
+
+<section id="curso-detalle" class="mt-4">
+  <div class="card">
+    <div class="card-body">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <span class="program-code">{{ curso.codigo }}</span>
+          <h3 class="program-title mt-2">{{ curso.nombre }}</h3>
+          <p class="text-muted mb-0">Programa: {{ curso.programa.nombre }}</p>
+        </div>
+        <a href="{% url 'cursos:listar' %}" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-arrow-left"></i> Volver
+        </a>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <h6 class="fw-bold mb-3">Información</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><strong>Instructor Coordinador:</strong> {{ curso.instructor_coordinador.nombre }}</li>
+            <li class="mb-2"><strong>Horario:</strong> {{ curso.horario }}</li>
+            <li class="mb-2"><strong>Aula:</strong> {{ curso.aula }}</li>
+            <li class="mb-2"><strong>Fecha inicio:</strong> {{ curso.fecha_inicio }}</li>
+            <li class="mb-2"><strong>Fecha fin:</strong> {{ curso.fecha_fin }}</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <h6 class="fw-bold mb-3">Capacidad</h6>
+          <p><strong>Cupos máximos:</strong> {{ curso.cupos_maximos }}</p>
+          <p><strong>Cupos disponibles:</strong> {{ curso.cupos_disponibles }}</p>
+          <p><strong>Ocupación:</strong> {{ curso.porcentaje_ocupacion|floatformat:1 }}%</p>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h6 class="fw-bold mb-2">Observaciones</h6>
+        <p class="text-muted">{{ curso.observaciones|default:"(Sin observaciones)" }}</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

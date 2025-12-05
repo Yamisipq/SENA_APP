@@ -1,0 +1,154 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}Detalles del Programa: {{ programa.nombre }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Variables y estilos generales (ajusta si es necesario) */
+    :root {
+        --sena-green: #39a900;
+        --sena-blue: #1e3c72;
+    }
+
+    /* Estilos del header de detalles */
+    .detail-header {
+        background: linear-gradient(135deg, var(--sena-blue) 0%, #395796 100%);
+        color: white;
+        padding: 3rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        box-shadow: 0 8px 24px rgba(30, 60, 114, 0.3);
+    }
+
+    .detail-header h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-top: 0;
+    }
+
+    .detail-section h2 {
+        color: var(--sena-green);
+        border-bottom: 2px solid #eee;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .info-box {
+        background: #f7f9fc;
+        border-left: 5px solid var(--sena-green);
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+
+    .info-box strong {
+        color: var(--sena-blue);
+    }
+
+    /* Estilos de badges (copiados de lista_programas.html) */
+    .program-badge {
+        display: inline-block;
+        padding: 0.3rem 0.8rem;
+        font-size: 0.9rem;
+        border-radius: 20px;
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .badge-nivel { background: #e3f2fd; color: #1976d2; }
+    .badge-modalidad { background: #f3e5f5; color: #7b1fa2; }
+    .badge-duracion { background: #fff3e0; color: #f57c00; }
+    .badge-estado-activo { background: #e8f5e9; color: #2e7d32; }
+    .badge-estado-inactivo { background: #ffebee; color: #c62828; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="detail-header">
+        <span class="badge bg-light text-dark mb-3">{{ programa.codigo|default:"SIN CÓDIGO" }}</span>
+        <h1 class="mb-3">{{ programa.nombre }}</h1>
+        <p class="lead">{{ programa.descripcion_corta|default:"No hay descripción corta disponible." }}</p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-3 mb-4">
+        <span class="program-badge badge-nivel">
+            <i class="bi bi-mortarboard-fill"></i> Nivel: 
+            {{ programa.get_nivel_formacion_display|default:"N/A" }}
+        </span>
+        <span class="program-badge badge-modalidad">
+            <i class="bi bi-laptop-fill"></i> Modalidad: 
+            {{ programa.get_modalidad_display|default:"N/A" }}
+        </span>
+        <span class="program-badge badge-duracion">
+            <i class="bi bi-clock-fill"></i> Duración: 
+            {{ programa.duracion_meses|default:"--" }} meses
+        </span>
+        {% if programa.estado == 'ACT' %}
+            <span class="program-badge badge-estado-activo">
+                <i class="bi bi-check-circle-fill"></i> Estado: Activo
+            </span>
+        {% else %}
+            <span class="program-badge badge-estado-inactivo">
+                <i class="bi bi-x-circle-fill"></i> Estado: Inactivo
+            </span>
+        {% endif %}
+    </div>
+
+    <div class="row">
+        
+        <div class="col-lg-8">
+            <div class="detail-section mb-4">
+                <h2><i class="bi bi-file-text"></i> Descripción Completa</h2>
+                <p class="text-justify">{{ programa.descripcion|default:"El programa no cuenta con una descripción detallada en este momento."|linebreaks }}</p>
+            </div>
+
+            <div class="detail-section mb-4">
+                <h2><i class="bi bi-person-check"></i> Perfil del Egresado</h2>
+                <p class="text-justify">{{ programa.perfil_egresado|default:"Información sobre el perfil del egresado no disponible."|linebreaks }}</p>
+            </div>
+
+            <div class="mt-4">
+                <a href="{% url 'programas:listar' %}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Volver a la lista de programas
+                </a>
+                <button class="btn btn-sena-primary ms-3">
+                    <i class="bi bi-clipboard-check"></i> Inscribirme Ahora
+                </button>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="detail-section mb-4">
+                <h2><i class="bi bi-info-circle"></i> Datos Técnicos</h2>
+                
+                <div class="info-box">
+                    <strong>Versión:</strong> {{ programa.version|default:"N/A" }}
+                </div>
+                <div class="info-box">
+                    <strong>Fecha Creación:</strong> {{ programa.fecha_creacion|date:"Y-m-d"|default:"N/A" }}
+                </div>
+                <div class="info-box">
+                    <strong>Código SNIES (si aplica):</strong> {{ programa.codigo_snies|default:"N/A" }}
+                </div>
+                <div class="info-box">
+                    <strong>Cupos Disponibles:</strong> 
+                    <span class="text-success fw-bold">Verificar en Inscripción</span>
+                </div>
+                
+                {% if programa.centro_formacion %}
+                <div class="info-box">
+                    <strong>Centro de Formación:</strong> <br>
+                    {{ programa.centro_formacion.nombre|default:"N/A" }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

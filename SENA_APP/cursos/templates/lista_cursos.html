@@ -1,0 +1,46 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}Lista de Cursos{% endblock %}
+
+{% block content %}
+
+<section id="programas-lista" class="mt-4">
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">Cursos</h5>
+
+      {% if cursos %}
+      <div class="row g-3">
+        {% for curso in cursos %}
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 program-card">
+            <div class="card-body">
+              <span class="program-code">{{ curso.codigo|default:"--" }}</span>
+              <h5 class="program-title">{{ curso.nombre }}</h5>
+              <p class="program-desc">{{ curso.programa.nombre|default:"(Sin programa)" }}</p>
+            </div>
+            <div class="card-footer">
+              <a href="{% url 'cursos:detalle' curso.id %}" class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-eye"></i> Ver detalles
+              </a>
+              <a href="{% url 'cursos:aprendices' curso.id %}" class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-people"></i> Aprendices ({{ curso.aprendices.count }})
+              </a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="mb-1 text-muted">No hay cursos disponibles.</p>
+      {% endif %}
+
+    </div>
+  </div>
+  <div class="mt-4">
+        <a href="{% url 'home' %}" class="btn btn-primary">Volver</a>
+    </div>
+</section>
+
+{% endblock %}

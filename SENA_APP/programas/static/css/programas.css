@@ -1,0 +1,77 @@
+/* Estilos para la sección de Programas (usada por lista_programas.html) */
+#programas-lista .card {
+	border: 0;
+	border-radius: 8px;
+	box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+	overflow: hidden;
+}
+
+#programas-lista .card .card-body {
+	padding: 1rem 1rem 0.5rem 1rem;
+}
+
+#programas-lista .card .program-code {
+	display: inline-block;
+	font-size: 0.78rem;
+	color: #5b6b77;
+	background: rgba(99,102,241,0.06);
+	padding: 4px 8px;
+	border-radius: 6px;
+	margin-bottom: 0.45rem;
+}
+
+#programas-lista .card .program-title {
+	font-size: 1.02rem;
+	font-weight: 700;
+	margin: 0 0 0.35rem 0;
+	color: #0f172a;
+}
+
+#programas-lista .card .program-desc {
+	color: #6b7280;
+	font-size: 0.95rem;
+	line-height: 1.35rem;
+	display: -webkit-box;
+	line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+#programas-lista .program-card {
+	transition: transform 0.14s ease, box-shadow 0.14s ease;
+	border-radius: 8px;
+}
+
+#programas-lista .program-card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 14px 30px rgba(16,24,40,0.08);
+}
+
+#programas-lista .card-footer {
+	padding: 0.75rem 1rem;
+	background: transparent;
+	border-top: 1px solid rgba(15,23,42,0.04);
+	display: flex;
+	justify-content: flex-start;
+	gap: 0.5rem;
+}
+
+/* Botón pequeño consistente con estilo del proyecto */
+#programas-lista .btn-sm {
+	padding: 0.38rem 0.7rem;
+	font-size: 0.85rem;
+	border-radius: 6px;
+}
+
+/* Soporte responsive: en pantallas muy pequeñas, las columnas ocupan todo */
+@media (max-width: 576px) {
+	#programas-lista .col-md-6 { width: 100%; display: block; }
+	#programas-lista .card { margin-bottom: 12px; }
+}
+
+/* Ajustes para la tarjeta dentro del dashboard (si la incluyes inline) */
+.programas-dashboard-wrapper {
+	margin-top: 1.25rem;
+}
+
