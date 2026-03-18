@@ -1,0 +1,26 @@
+{% extends 'master.html' %}
+
+{% block title %}Eliminar aprendiz{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card border-danger shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Confirmar eliminación</h5>
+        </div>
+        <div class="card-body">
+            <p>
+                ¿Seguro que deseas eliminar a <strong>{{ aprendiz.nombre }} {{ aprendiz.apellido }}</strong>
+                (Documento: {{ aprendiz.documento_identidad }})?
+            </p>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Sí, eliminar
+                </button>
+                <a href="{% url 'aprendices:lista_aprendices' %}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

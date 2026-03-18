@@ -1,6 +1,6 @@
 {% extends 'master.html' %}
 
-{% block title %}Detalles de {{ aprendix.nombre }} {{ aprendix.apellido }}{% endblock %}
+{% block title %}Detalles de {{ aprendiz.nombre }} {{ aprendiz.apellido }}{% endblock %}
 
 {% block content %}
 <div class="container mt-4">
@@ -8,10 +8,10 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="fw-bold">
             <i class="bi bi-person-badge"></i> 
-            {{ aprendix.nombre }} {{ aprendix.apellido }}
+            {{ aprendiz.nombre }} {{ aprendiz.apellido }}
         </h1>
 
-        <a href="/aprendiz" class="btn btn-secondary">
+        <a href="{% url 'aprendices:lista_aprendices' %}" class="btn btn-secondary">
             <i class="bi bi-arrow-left"></i> Volver
         </a>
     </div>
@@ -22,32 +22,32 @@
             <div class="row mb-3">
                 <div class="col-md-6 mb-3">
                     <p class="mb-1 text-muted">Teléfono:</p>
-                    <p class="fw-semibold"><i class="bi bi-telephone"></i> {{ aprendix.telefono }}</p>
+                    <p class="fw-semibold"><i class="bi bi-telephone"></i> {{ aprendiz.telefono }}</p>
                 </div>
 
                 <div class="col-md-6 mb-3">
                     <p class="mb-1 text-muted">Fecha de nacimiento:</p>
-                    <p class="fw-semibold"><i class="bi bi-calendar-event"></i> {{ aprendix.fecha_nacimiento }}</p>
+                    <p class="fw-semibold"><i class="bi bi-calendar-event"></i> {{ aprendiz.fecha_nacimiento }}</p>
                 </div>
 
                 <div class="col-md-6 mb-3">
                     <p class="mb-1 text-muted">Programa:</p>
-                    <p class="fw-semibold"><i class="bi bi-book"></i> {{ aprendix.programa }}</p>
+                    <p class="fw-semibold"><i class="bi bi-book"></i> {{ aprendiz.programa }}</p>
                 </div>
 
                 <div class="col-md-6 mb-3">
                     <p class="mb-1 text-muted">Ciudad:</p>
-                    <p class="fw-semibold"><i class="bi bi-geo-alt"></i> {{ aprendix.ciudad }}</p>
+                    <p class="fw-semibold"><i class="bi bi-geo-alt"></i> {{ aprendiz.ciudad }}</p>
                 </div>
 
                 <div class="col-md-6 mb-3">
                     <p class="mb-1 text-muted">Correo electrónico:</p>
-                    <p class="fw-semibold"><i class="bi bi-envelope"></i> {{ aprendix.correo }}</p>
+                    <p class="fw-semibold"><i class="bi bi-envelope"></i> {{ aprendiz.correo }}</p>
                 </div>
 
                 <div class="col-md-6 mb-3">
                     <p class="mb-1 text-muted">Documento de identidad:</p>
-                    <p class="fw-semibold"><i class="bi bi-credit-card"></i> {{ aprendix.documento_identidad }}</p>
+                    <p class="fw-semibold"><i class="bi bi-credit-card"></i> {{ aprendiz.documento_identidad }}</p>
                 </div>
             </div>
 

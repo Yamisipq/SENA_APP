@@ -10,9 +10,8 @@ class Aprendiz(models.Model):
     ciudad = models.CharField(max_length=100)
     programa = models.CharField(max_length=100)
 
+    def nombre_completo(self):
+        return f"{self.nombre} {self.apellido}".strip()
+
     def __str__(self):
-        return f"{self.nombre} {self.apellido}"
-    
-    def nombre_apellido(self):
-        return f"{self.nombre} {self.apellido}"
-    
+        return self.nombre_completo()

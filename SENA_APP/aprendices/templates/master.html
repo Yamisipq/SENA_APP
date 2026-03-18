@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,17 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}SENA - Sistema de Gestión{% endblock %}</title>
     
-    {% load static %}
-    
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    {% load bootstrap5 %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
     
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-    <link rel="stylesheet" href="{% static 'css/cursos.css' %}">
 
     {% block extra_css %}{% endblock %}
 </head>
@@ -23,8 +22,7 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
         <div class="container">
-            <!-- Usamos {% url 'home' %} para asegurar el enlace al dashboard -->
-            <a class="navbar-brand" href="{% url 'home' %}">
+            <a class="navbar-brand" href="{% url 'aprendices:inicio' %}">
                 <i class="bi bi-building"></i>
                 SENA
             </a>
@@ -33,42 +31,24 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <!-- Inicio / Dashboard -->
                     <li class="nav-item">
-                        <!-- Usamos 'home' para el enlace y la comprobación de activo -->
-                        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">
+                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'aprendices:inicio' %}">
                             <i class="bi bi-house-door"></i> Inicio
                         </a>
                     </li>
-
-                    <!-- Aprendices -->
                     <li class="nav-item">
-                        <!-- Usamos la URL nombrada para Aprendices y comprobamos si la aplicación 'aprendices' está en la ruta -->
-                        <a class="nav-link {% if 'aprendices' in request.resolver_match.app_names or 'aprendices' in request.path %}active{% endif %}" 
-                           href="{% url 'aprendiz' %}">
+                        <a class="nav-link {% if 'aprendiz' in request.path %}active{% endif %}" href="{% url 'aprendices:lista_aprendices' %}">
                             <i class="bi bi-people"></i> Aprendices
                         </a>
                     </li>
-                    
-                    <!-- NUEVO: Instructores -->
                     <li class="nav-item">
-                        <!-- Usamos la URL nombrada para Instructores y comprobamos si la aplicación 'instructores' está en la ruta -->
-                        <a class="nav-link {% if 'instructores' in request.resolver_match.app_names or 'instructores' in request.path %}active{% endif %}" 
-                           href="{% url 'instructores:listar_ins' %}">
-                            <i class="bi bi-person-workspace"></i> Instructores
-                        </a>
-                    </li>
-                    
-                    <!-- Programas (Manteniendo enlace placeholder si no tienes URL) -->
-                    <li class="nav-item">
-                        <a class="nav-link"{% if 'programas' in request.resolver_match.app_names or 'programas' in request.path %} class="active"{% endif %} 
-                        href="{% url 'programas:listar' %}">
+                        <a class="nav-link" href="#">
                             <i class="bi bi-book"></i> Programas
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'cursos:listar' %}">
-                            <i class="bi bi-calendar-check"></i> Cursos
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-envelope"></i> Contacto
                         </a>
                     </li>
                 </ul>
@@ -119,12 +99,10 @@
                 </div>
                 <div class="col-md-4 mb-4">
                     <h5>Enlaces Rápidos</h5>
-                    <!-- Corregidos a URLs nombradas -->
-                    <a href="{% url 'home' %}" class="footer-link">Inicio</a>
-                    <a href="{% url 'aprendiz' %}" class="footer-link">Aprendices</a>
-                    <a href="{% url 'instructores:listar_ins' %}" class="footer-link">Instructores</a>
-                    <a href="{%url 'programas:listar' %}" class="footer-link">Programas de Formación</a>
-                    <a href="{% url 'cursos:listar' %}" class="footer-link cursos-link">Cursos</a>
+                    <a href="{% url 'aprendices:inicio' %}" class="footer-link">Inicio</a>
+                    <a href="{% url 'aprendices:lista_aprendices' %}" class="footer-link">Aprendices</a>
+                    <a href="#" class="footer-link">Programas de Formación</a>
+                    <a href="#" class="footer-link">Centro de Ayuda</a>
                 </div>
                 <div class="col-md-4 mb-4">
                     <h5>Contacto</h5>
@@ -152,9 +130,7 @@
         </div>
     </footer>
 
-    <!-- Bootstrap JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
+    <!-- Bootstrap JS & Custom Scripts -->
     <script>
         // Auto-hide alerts after 5 seconds
         document.addEventListener('DOMContentLoaded', function() {
